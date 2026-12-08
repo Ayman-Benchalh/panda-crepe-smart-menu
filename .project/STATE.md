@@ -1,6 +1,6 @@
 # Checkpoint
 
-Phase actuelle. Livraison du socle, vérifications distantes et données commerciales en attente.
+Phase actuelle. Socle livré sur main et CI distante vérifiée. Données commerciales en attente.
 
 Terminé. Architecture, contenus FR/AR/EN, PWA, parcours de commande avec fixtures, registre de visuels, build, Docker, documentation et captures.
 
