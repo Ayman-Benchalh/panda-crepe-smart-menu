@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+docs
+.project
+.agents
+.codex
+playwright-report
+test-results
+.env*

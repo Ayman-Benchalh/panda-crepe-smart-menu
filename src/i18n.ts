@@ -1,0 +1,57 @@
+import type { Locale } from './catalog';
+
+const fr = {
+  menu:'La carte', cart:'Panier', language:'Langue', hero:'Une pause qui fait fondre.', heroAccent:'Panda Crêpe',
+  intro:'Explorez la carte, composez votre commande et présentez-la en magasin.', seeMenu:'Voir la carte',
+  section:'La carte Panda Crêpe', all:'Tout', search:'Rechercher dans la carte', placeholder:'Rechercher un produit…',
+  noMenu:'La carte est en préparation', noMenuInfo:'Les produits et leurs prix apparaîtront après validation.',
+  noResults:'Aucun produit trouvé', offline:'Hors ligne. Votre panier reste disponible sur cet appareil.',
+  image:'Illustration d’une crêpe au chocolat et aux fraises', illustration:'Illustration culinaire',
+  close:'Fermer', variant:'Format', extras:'Suppléments', quantity:'Quantité', add:'Ajouter au panier',
+  pending:'Prix en attente de validation', unavailable:'Indisponible', details:'Voir le produit', from:'Dès',
+  empty:'Votre panier est vide', total:'Total', clear:'Vider le panier', remove:'Retirer',
+  present:'Présenter en magasin', order:'Votre récapitulatif', showStaff:'Présentez cet écran au personnel pour passer commande.',
+  less:'Diminuer la quantité', more:'Augmenter la quantité', added:'Produit ajouté au panier',
+  skip:'Aller à la carte', update:'Actualiser le menu', privacy:'Panier enregistré sur cet appareil.',
+  catalogError:'La carte est temporairement indisponible.', browse:'Continuer vers la carte',
+};
+type Copy = Record<keyof typeof fr, string>;
+const en: Copy = {
+  menu:'Menu', cart:'Cart', language:'Language', hero:'Take a sweet break.', heroAccent:'Panda Crêpe',
+  intro:'Browse the menu, build your order and show it in store.', seeMenu:'View menu',
+  section:'The Panda Crêpe menu', all:'All', search:'Search the menu', placeholder:'Search for a product…',
+  noMenu:'The menu is being prepared', noMenuInfo:'Products and prices will appear after verification.',
+  noResults:'No products found', offline:'You’re offline. Your cart is still available on this device.',
+  image:'Illustration of a chocolate and strawberry crepe', illustration:'Food illustration',
+  close:'Close', variant:'Size', extras:'Extras', quantity:'Quantity', add:'Add to cart',
+  pending:'Price awaiting verification', unavailable:'Unavailable', details:'View product', from:'From',
+  empty:'Your cart is empty', total:'Total', clear:'Clear cart', remove:'Remove',
+  present:'Show in store', order:'Your order summary', showStaff:'Show this screen to the staff to place your order.',
+  less:'Decrease quantity', more:'Increase quantity', added:'Product added to your cart',
+  skip:'Skip to the menu', update:'Refresh the menu', privacy:'Cart saved on this device.',
+  catalogError:'The menu is temporarily unavailable.', browse:'Continue to the menu',
+};
+const ar: Copy = {
+  menu:'القائمة', cart:'السلة', language:'اللغة', hero:'استمتع باستراحة حلوة.', heroAccent:'باندا كريب',
+  intro:'تصفح القائمة، جهّز طلبك واعرضه في المحل.', seeMenu:'عرض القائمة',
+  section:'قائمة باندا كريب', all:'الكل', search:'البحث في القائمة', placeholder:'ابحث عن منتج…',
+  noMenu:'القائمة قيد الإعداد', noMenuInfo:'ستظهر المنتجات والأسعار بعد التحقق منها.',
+  noResults:'لم يتم العثور على منتجات', offline:'أنت غير متصل بالإنترنت. سلتك متاحة على هذا الجهاز.',
+  image:'صورة توضيحية لكريب بالشوكولاتة والفراولة', illustration:'صورة توضيحية للطعام',
+  close:'إغلاق', variant:'الحجم', extras:'الإضافات', quantity:'الكمية', add:'إضافة إلى السلة',
+  pending:'السعر قيد المراجعة', unavailable:'غير متاح', details:'عرض المنتج', from:'ابتداءً من',
+  empty:'سلتك فارغة', total:'المجموع', clear:'إفراغ السلة', remove:'إزالة',
+  present:'العرض في المحل', order:'ملخص طلبك', showStaff:'اعرض هذه الشاشة على الموظفين لتقديم طلبك.',
+  less:'تقليل الكمية', more:'زيادة الكمية', added:'تمت إضافة المنتج إلى سلتك',
+  skip:'الانتقال إلى القائمة', update:'تحديث القائمة', privacy:'تُحفظ السلة على هذا الجهاز.',
+  catalogError:'القائمة غير متاحة مؤقتًا.', browse:'المتابعة إلى القائمة',
+};
+export const copy: Record<Locale, Copy> = { fr, en, ar };
+
+export function readStorage(key: string) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+export function writeStorage(key: string, value: string) {
+  try { localStorage.setItem(key, value); } catch { /* storage is optional */ }
+}
