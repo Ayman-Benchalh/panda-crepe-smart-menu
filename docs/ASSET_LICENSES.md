@@ -7,3 +7,11 @@
 | Icônes d’interface | Lucide via `lucide-react` | Licence ISC selon le paquet. |
 
 Le nom s’affiche en texte en attendant le logo original. La publication des futurs visuels commerciaux nécessite l’autorisation du détenteur des droits.
+
+| Fichier | Dimensions | Rôle |
+| --- | --- | --- |
+| `hero-480.avif`, `hero-480.webp` | 480 × 360 | Illustration responsive, petits écrans |
+| `hero-960.avif`, `hero-960.webp` | 960 × 720 | Illustration responsive, écrans larges |
+| `icon-192.png`, `icon-512.png` | 192 × 192 et 512 × 512 | Pictogrammes techniques PWA |
+
+Le catalogue comporte 122 références avec des emplacements graphiques neutres. Aucune des 14 photos originales ni le logo officiel n’a été fourni. Les captures de documentation proviennent de l’application.

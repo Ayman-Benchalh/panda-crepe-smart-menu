@@ -8,3 +8,5 @@ docs
 playwright-report
 test-results
 .env*
+
+inputs/CATALOGUE_SOURCE.md

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ChevronRight, Globe2, Minus, Plus, Search, ShoppingBag, X } from 'lucide-react';
+import { ArrowDown, ChevronRight, Globe2, Image as ImageIcon, Minus, Plus, Search, ShoppingBag, X } from 'lucide-react';
 import { lineKey, locales, matchProduct, maxQuantity, money, quote, restoreCart, upsert, validCatalog, type Catalog, type Line, type Locale, type Product } from './catalog';
 import { copy, readStorage, writeStorage } from './i18n';
 
 const cartKey = 'panda-cart-v1';
+const noteKey = 'panda-cart-note-v1';
+const noteLimit = 160;
 const langKey = 'panda-lang';
 const languages = { fr: 'FR', ar: 'العربية', en: 'EN' };
 type T = typeof copy.fr;
@@ -12,11 +14,18 @@ function Modal({ title, close, children }: { title: string; close: () => void; c
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
+    const opener = document.activeElement;
     dialog?.showModal();
-    return () => dialog?.close();
+    return () => {
+      dialog?.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
+  useEffect(() => {
+    ref.current?.querySelector('h2')?.focus({ preventScroll: true });
+  }, [title]);
   return <dialog ref={ref} aria-labelledby="dialog-title" onCancel={event => { event.preventDefault(); close(); }}>
-    <header className="dialog-head"><h2 id="dialog-title">{title}</h2>
+    <header className="dialog-head"><h2 id="dialog-title" tabIndex={-1}>{title}</h2>
       <button className="icon" onClick={close} aria-label={document.documentElement.lang in copy ? copy[document.documentElement.lang as Locale].close : copy.fr.close}><X size={20}/></button>
     </header>
     {children}
@@ -86,7 +95,8 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
   const [category, setCategory] = useState('');
   const [query, setQuery] = useState('');
   const [selected, select] = useState<Product | null>(null);
-  const [screen, setScreen] = useState<'cart' | 'summary' | null>(null);
+  const [screen, setScreen] = useState<'cart' | 'summary' | 'clear' | null>(null);
+  const [note, setNote] = useState(() => (readStorage(noteKey) ?? '').slice(0, noteLimit));
   const [message, setMessage] = useState('');
   const [offline, setOffline] = useState(!navigator.onLine);
   useEffect(() => {
@@ -96,6 +106,7 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
     writeStorage(langKey, locale);
   }, [locale, t.menu]);
   useEffect(() => writeStorage(cartKey, JSON.stringify(cart)), [cart]);
+  useEffect(() => writeStorage(noteKey, note), [note]);
   useEffect(() => {
     const sync = () => setOffline(!navigator.onLine);
     window.addEventListener('offline', sync);
@@ -141,6 +152,7 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
               <input type="search" aria-label={t.search} placeholder={t.placeholder} value={query} onChange={event => setQuery(event.target.value)}/>
             </label>}
           </div>
+          {valid && catalog.products.some(product => product.status === 'pending') && <p className="notice review">{t.review}</p>}
           {!valid ? <p className="empty" role="alert">{t.catalogError}</p> : !catalog.products.length ? <div className="empty">
             <h3>{t.noMenu}</h3><p>{t.noMenuInfo}</p>
           </div> : <>
@@ -149,7 +161,8 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
               {categories.map(item => <button key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>{item.name[locale]}</button>)}
             </div>
             {products.length ? <div className="grid">{products.map(item => <article className="product" key={item.id}>
-              {item.image && <img src={item.image.src} srcSet={item.image.srcSet} sizes="(max-width: 520px) 90vw, 30vw" width={item.image.width} height={item.image.height} alt={item.image.alt[locale]} loading="lazy"/>}
+              {item.image ? <img src={item.image.src} srcSet={item.image.srcSet} sizes="(max-width: 520px) 90vw, 30vw" width={item.image.width} height={item.image.height} alt={item.image.alt[locale]} loading="lazy"/>
+                : <div className="product-placeholder" aria-hidden="true"><ImageIcon size={22}/></div>}
               <h3>{item.name[locale]}</h3>
               {item.description && <p>{item.description[locale]}</p>}
               <p>{item.status === 'verified'
@@ -169,10 +182,16 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
         setCart(previous => upsert(previous, line)); select(null); setMessage(t.added);
       }}/>
     </Modal>}
-    {screen && <Modal title={screen === 'cart' ? t.cart : t.order} close={() => setScreen(null)}>
+    {screen && <Modal title={screen === 'clear' ? t.clear : screen === 'cart' ? t.cart : t.order} close={() => setScreen(screen === 'clear' ? 'cart' : null)}>
       <div className="dialog-body">
         {screen === 'summary' && <p className="notice">{t.showStaff}</p>}
-        {items.length ? <>
+        {screen === 'clear' ? <>
+          <p>{t.clearPrompt}</p>
+          <div className="dialog-actions">
+            <button className="secondary" onClick={() => setScreen('cart')}>{t.cancel}</button>
+            <button className="primary" onClick={() => { setCart([]); setNote(''); setScreen('cart'); }}>{t.clear}</button>
+          </div>
+        </> : items.length ? <>
           <ul className="cart-lines">{items.map(item => <li key={lineKey(item.line)}>
             <div><strong>{item.product.name[locale]}</strong><p>{[item.variant, ...item.extras].map(choice => choice.name[locale]).join(' · ')}</p>
               {screen === 'summary' && <span>× {item.line.quantity}</span>}</div>
@@ -183,10 +202,17 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
             </div>}
           </li>)}</ul>
           <div className="total"><strong>{t.total}</strong><b>{money(total, locale)}</b></div>
-          {screen === 'cart' && <div className="dialog-actions">
-            <button className="secondary" onClick={() => setCart([])}>{t.clear}</button>
-            <button className="primary" disabled={!valid || items.length !== cart.length} onClick={() => setScreen('summary')}>{t.present}</button>
-          </div>}
+          {screen === 'summary' && note.trim() && <p className="summary-note">{note.trim()}</p>}
+          {screen === 'cart' && <>
+            <label className="cart-note">{t.note}
+              <textarea dir="auto" maxLength={noteLimit} value={note} onChange={event => setNote(event.target.value)}/>
+              <small>{note.length} / {noteLimit}</small>
+            </label>
+            <div className="dialog-actions">
+              <button className="secondary" onClick={() => setScreen('clear')}>{t.clear}</button>
+              <button className="primary" disabled={!valid || items.length !== cart.length} onClick={() => setScreen('summary')}>{t.present}</button>
+            </div>
+          </>}
         </> : <><p>{t.empty}</p><a className="primary" href="#menu" onClick={() => setScreen(null)}>{t.browse}</a></>}
       </div>
     </Modal>}

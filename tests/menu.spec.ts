@@ -21,7 +21,7 @@ test('customizes a product, updates and persists the cart, and shows the in-stor
   await expect(dialog.locator('.total')).toContainText('40');
   await dialog.getByRole('button', { name: 'Présenter en magasin' }).click();
   await expect(dialog.getByRole('heading', { name: 'Votre récapitulatif' })).toBeVisible();
-  await expect(dialog).toContainText('Présentez cet écran au personnel');
+  await expect(dialog).toContainText('À présenter au serveur — commande non envoyée.');
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await page.getByRole('button', { name: /Panier.*1/ }).click();
@@ -67,7 +67,7 @@ test('shows a static image with reduced motion, loads without errors, and reload
   await expect.poll(() => hero.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await hero.hover();
   await expect(hero.locator('../..')).toHaveCSS('transform', 'none');
-  await expect(page.getByRole('heading', { name: 'La carte est en préparation' })).toBeVisible();
+  await expect(page.getByText('Carte provisoire.', { exact: false })).toBeVisible();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   await page.reload();
@@ -77,4 +77,62 @@ test('shows a static image with reduced motion, loads without errors, and reload
   await page.getByRole('button', { name: /Panier.*0/ }).click();
   await expect(page.getByRole('dialog')).toContainText('Votre panier est vide');
   expect(errors).toEqual([]);
+});
+
+test('renders the complete provisional catalogue and keeps both conflict rows unorderable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('http://localhost:3010/tests/catalog-preview.html');
+  await page.getByRole('link', { name: 'Voir la carte' }).click();
+  await expect(page.getByRole('article')).toHaveCount(122);
+  await page.getByRole('button', { name: 'Dubai Chocolate Cups' }).click();
+  await expect(page.getByRole('article')).toHaveCount(4);
+  await page.getByRole('searchbox').fill('pistache');
+  const conflicts = page.getByRole('article');
+  await expect(conflicts).toHaveCount(2);
+  for (const card of await conflicts.all()) {
+    await expect(card).toContainText('Pistache Chocolate Rice Crispy');
+    await expect(card).not.toContainText(/55|69/);
+    await card.getByRole('button').click();
+    await expect(page.getByRole('dialog')).toContainText('Prix en attente de validation');
+    await expect(page.getByRole('dialog').getByRole('button', { name: /Ajouter au panier/ })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+  }
+  await page.getByRole('searchbox').fill('');
+  await page.getByRole('combobox', { name: 'Langue' }).selectOption('ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.getByRole('searchbox').fill('فستق');
+  await expect(page.getByRole('article')).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('keeps separate configurations and confirms cart clearing with a persistent bounded note', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(fixture);
+  const detail = page.getByRole('article').filter({ hasText: 'Crêpe de test' }).getByRole('button');
+  const dialog = page.getByRole('dialog');
+  await detail.click();
+  await dialog.getByRole('button', { name: /Ajouter au panier/ }).click();
+  await detail.click();
+  await dialog.getByLabel(/Grande/).check();
+  await dialog.getByRole('button', { name: /Ajouter au panier/ }).click();
+  await page.getByRole('button', { name: /Panier.*2/ }).click();
+  await expect(dialog.locator('.cart-lines li')).toHaveCount(2);
+  const note = dialog.getByRole('textbox', { name: /Note pour le serveur/ });
+  await expect(note).toHaveAttribute('maxlength', '160');
+  await note.fill('Servir ensemble.');
+  await page.reload();
+  await page.getByRole('button', { name: /Panier.*2/ }).click();
+  await expect(note).toHaveValue('Servir ensemble.');
+  await dialog.getByRole('button', { name: 'Vider le panier' }).click();
+  await dialog.getByRole('button', { name: 'Annuler' }).click();
+  await expect(dialog.locator('.cart-lines li')).toHaveCount(2);
+  await dialog.getByRole('button', { name: 'Présenter en magasin' }).click();
+  await expect(dialog).toContainText('Servir ensemble.');
+  await expect(dialog).toContainText('À présenter au serveur — commande non envoyée.');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /Panier.*2/ }).click();
+  await dialog.getByRole('button', { name: 'Vider le panier' }).click();
+  await dialog.getByRole('button', { name: 'Vider le panier' }).click();
+  await expect(dialog).toContainText('Votre panier est vide');
+  expect(await page.evaluate(() => localStorage.getItem('panda-cart-note-v1'))).toBe('');
 });

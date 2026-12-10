@@ -1,16 +1,16 @@
 # Mesures de performance
 
-Lighthouse 13.7.0, profil mobile simulé, build de production servi localement avec le catalogue vide.
+Lighthouse 13.7.0, profil mobile simulé, build de démonstration servi localement avec les 122 références.
 
 | Mesure | Résultat |
 | --- | ---: |
-| Performance | 99/100 |
+| Performance | 100/100 |
 | Accessibilité | 100/100 |
 | Bonnes pratiques | 100/100 |
 | SEO | 100/100 |
 | LCP | 1,4 s |
 | CLS | 0 |
-| Temps de blocage total | 120 ms |
+| Temps de blocage total | 70 ms |
 | INP terrain | Non mesuré |
 
-Le bundle principal compressé fait environ 77 kB gzip. L’inclinaison CSS se charge dans un module séparé. Les visuels utilisent l’AVIF avec repli WebP. Une nouvelle mesure sera nécessaire sur l’hébergement public avec les données commerciales.
+Le bundle principal fait environ 82 kB gzip. Le visuel d’accueil utilise l’AVIF avec repli WebP. Les références provisoires utilisent un emplacement neutre. Un contrôle Chromium a vérifié l’absence de débordement sur 320, 360, 390, 430, 768, 1024 et 1440 px en FR, AR et EN. Les captures en français sur ordinateur et en arabe sur mobile ont été relues.

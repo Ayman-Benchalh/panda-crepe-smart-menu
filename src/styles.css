@@ -68,6 +68,7 @@ h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 500; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-block-start: .8rem; }
 .product { padding: 1rem; border-radius: var(--radius); background: var(--cream); border: 1px solid var(--border); min-inline-size: 0; overflow-wrap: anywhere; }
 .product img { border-radius: .75rem; block-size: auto; margin-block-end: .7rem; }
+.product-placeholder { display: grid; place-items: center; min-block-size: 3rem; margin-block-end: .7rem; border-radius: .75rem; background: #f4eadf; color: #6d574d; }
 .product button { margin-block-start: .75rem; }
 :dir(rtl) .directional { transform: scaleX(-1); }
 .footer-content { justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom)); }
@@ -105,4 +106,15 @@ legend { font-weight: 700; }
   .bag { padding-inline: .45rem; gap: .28rem; }
   .top-inner .wordmark { font-size: 1rem; }
   .option { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+
+.review { margin-block-end: 1rem; border-radius: .75rem; }
+.cart-note { display: grid; gap: .4rem; }
+.cart-note textarea { min-inline-size: 0; min-block-size: 4rem; inline-size: 100%; resize: vertical; border: 1px solid var(--border); background: #fffdf9; border-radius: .65rem; padding: .65rem; font: inherit; color: inherit; }
+.cart-note small { justify-self: end; }
+.summary-note { overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (max-width: 760px) {
+  .hero { gap: 1rem; }
+  .hero-copy { gap: .75rem; }
+  .hero-art img { aspect-ratio: 2; }
 }

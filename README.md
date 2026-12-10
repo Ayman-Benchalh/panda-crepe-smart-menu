@@ -2,7 +2,7 @@
 
 ![Aperçu de la carte Panda Crêpe sur ordinateur](docs/screenshots/desktop-fr.webp)
 
-Une carte mobile trilingue pour préparer une commande et la présenter en magasin. Les écrans de recherche, de personnalisation, de panier et de récapitulatif sont testés avec des données synthétiques. Le build public affiche une carte en préparation jusqu’à intégration du catalogue vérifié.
+Une carte mobile trilingue pour préparer une commande et la présenter en magasin. Les écrans de recherche, de personnalisation, de panier et de récapitulatif sont testés avec des données synthétiques. La démonstration publique présente 122 références provisoires dans 15 catégories. Leurs tarifs restent internes et le panier accepte uniquement les produits validés. Le récapitulatif est à présenter au personnel.
 
 [Voir la capture mobile en arabe](docs/screenshots/mobile-ar.webp) · [Conditions de mise en service](docs/CLIENT_HANDOVER.md)
 
@@ -45,6 +45,10 @@ flowchart LR
 - `docs/` contient les guides, les captures et les résultats.
 
 ## Exploitation
+
+Le projet Vercel utilise le preset Vite, Node.js 24, `npm run build` et le répertoire `dist`. [Rapport de livraison](docs/FINAL_RELEASE_REPORT.md)
+
+Le document source et le registre détaillé des tarifs restent dans le workspace privé.
 
 [Modifier le catalogue](docs/MAINTENANCE_GUIDE.md) · [Déployer sur Cloudflare Pages](docs/DEPLOYMENT.md) · [Préparer QR et NFC](docs/QR_NFC_GUIDE.md) · [Sécurité et vie privée](docs/SECURITY.md)
 

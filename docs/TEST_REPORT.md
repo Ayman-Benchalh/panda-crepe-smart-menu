@@ -1,13 +1,11 @@
 # Résultats de validation
 
-| Vérification | État | Résultat |
-| --- | --- | --- |
-| ESLint et TypeScript | PASS | Les deux commandes se terminent avec le code 0. |
-| Vitest | PASS | 6 tests couvrent le catalogue, les variantes, les totaux, la fusion du panier, sa restauration et les traductions. |
-| Playwright Chromium | PASS | 4 scénarios couvrent la commande synthétique, les prix non vérifiés, les langues, le RTL, 9 largeurs, le mouvement réduit et le rechargement hors ligne de la carte publique. |
-| GitHub Actions | PASS | Les scénarios Chromium, Firefox et WebKit ont passé sur GitHub Actions. Les téléchargements Firefox et WebKit restent bloqués dans l’instance Cloud actuelle. [Exécution](https://github.com/Ayman-Benchalh/panda-crepe-smart-menu/actions/runs/48181039092) |
-| Build et Docker | PASS | Build Vite, image Compose et réponses HTTP du service, de la route de santé et du visuel AVIF. |
-| Audit npm | PASS | 0 vulnérabilité signalée par npm audit. |
-| Cloudflare Pages et QR final | NOT RUN | URL publique et accès Cloudflare indisponibles. |
+| Contrôle | Résultat |
+| --- | --- |
+| `npm ci`, lint, TypeScript | PASS |
+| Vitest | 10/10 dans le workspace, dont deux rapprochements avec les fichiers privés. Sur un checkout public, ces deux tests exigent le registre et la transcription du propriétaire. |
+| Playwright Chromium | 6/6 en local. Détail, variantes, suppléments, recherche FR/AR, catégories, RTL, rechargement hors ligne, récapitulatif, note et confirmation de vidage. |
+| Build Vite | PASS, fichiers et SW versionné dans `dist/`. |
+| Docker Compose | Build et démarrage réussis sur le port 3015. Nginx sain, `/healthz` et `/` HTTP 200. Surcharge locale BuildKit pour le certificat du proxy Cloud. |
 
-Les [captures](screenshots/) montrent le build public. Le catalogue synthétique et ses prix restent réservés aux tests.
+Les commandes et les prix validés utilisés pour tester le panier sont des fixtures. Tous les articles de la démonstration sont en attente. Les tests de rapprochement ont vérifié les 122 lignes de la transcription, le CSV en centimes et les traductions.
