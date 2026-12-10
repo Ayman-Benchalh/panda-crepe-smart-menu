@@ -26,6 +26,13 @@ function registerUpdate(show: (refresh: () => void) => void) {
       });
     };
     showWaiting();
+    const check = () => {
+      if (document.visibilityState === 'visible' && navigator.onLine) {
+        void registration.update().catch(() => {});
+      }
+    };
+    window.addEventListener('online', check);
+    document.addEventListener('visibilitychange', check);
     registration.addEventListener('updatefound', () => {
       registration.installing?.addEventListener('statechange', showWaiting);
     });

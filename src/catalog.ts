@@ -94,6 +94,6 @@ export function money(cents: number, locale: Locale) {
 }
 
 export function matchProduct(product: Product, locale: Locale, query: string) {
-  const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}|ـ/gu, '').toLocaleLowerCase(locale);
+  const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}|ـ/gu, '').replace(/ى/g, 'ي').replace(/ک/g, 'ك').toLocaleLowerCase(locale);
   return normalize(product.name[locale] + ' ' + (product.description?.[locale] ?? '')).includes(normalize(query.trim()));
 }

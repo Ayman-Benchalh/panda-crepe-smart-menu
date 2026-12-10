@@ -55,3 +55,7 @@ Le document source et le registre détaillé des tarifs restent dans le workspac
 [Résultats des tests](docs/TEST_REPORT.md) · [Mesures Lighthouse](docs/PERFORMANCE_REPORT.md) · [Limites](docs/KNOWN_LIMITATIONS.md) · [Bilan de livraison](docs/FINAL_DELIVERY_REPORT.md)
 
 Version du paquet 1.0.0. Le nom et les futurs visuels commerciaux relèvent de leurs ayants droit. Les ressources présentes et leurs usages sont décrits dans le [registre des visuels](docs/ASSET_LICENSES.md). Le dépôt est destiné au propriétaire du projet. Aucune licence de redistribution générale du code n’a été fournie.
+
+## Approbation commerciale
+
+Le restaurant peut vérifier les références hors ligne à partir du modèle JSON privé. La transcription et les preuves restent hors Git et hors du build. [Guide d’approbation](docs/COMMERCIAL_APPROVAL_GUIDE.md) · [QR et NFC](docs/QR_NFC_GUIDE.md)

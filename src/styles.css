@@ -118,3 +118,8 @@ legend { font-weight: 700; }
   .hero-copy { gap: .75rem; }
   .hero-art img { aspect-ratio: 2; }
 }
+
+dialog.staff-view { position: fixed; inset: 0; margin: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; border: 0; border-radius: 0; }
+.staff-view :is(.dialog-head,.dialog-body) { inline-size: min(100%, 44rem); margin-inline: auto; }
+.staff-view .dialog-body { padding-block-end: max(1.5rem, env(safe-area-inset-bottom)); }
+.dialog-body > img { max-inline-size: 100%; block-size: auto; border-radius: .75rem; }

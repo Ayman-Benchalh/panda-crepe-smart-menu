@@ -33,3 +33,5 @@ Pour valider la carte, le restaurant doit confirmer les libellés, catégories, 
 | Lignes supprimées pour ajuster le total | 0 |
 
 Le total initial ne s’accompagne pas d’une liste nominative de 116 références. Il est impossible d’attribuer l’écart à six articles précis. Les cinq groupes de libellés répétés entre catégories et le conflit Pistache sont des observations distinctes. Ils ne constituent pas une explication de l’écart. La preuve requise est l’annexe initiale et, pour le rapprochement commercial, les 14 photos originales.
+
+Le [workflow d’approbation](COMMERCIAL_APPROVAL_GUIDE.md) permet une validation partielle par le restaurant avec preuve datée et conservation des champs privés hors du build. Le registre actuel a été contrôlé avec 122 lignes en attente et zéro décision publiable.

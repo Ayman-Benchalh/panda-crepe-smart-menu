@@ -10,7 +10,7 @@ const langKey = 'panda-lang';
 const languages = { fr: 'FR', ar: 'العربية', en: 'EN' };
 type T = typeof copy.fr;
 
-function Modal({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+function Modal({ title, close, children, staffView }: { title: string; close: () => void; children: ReactNode; staffView?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -24,7 +24,7 @@ function Modal({ title, close, children }: { title: string; close: () => void; c
   useEffect(() => {
     ref.current?.querySelector('h2')?.focus({ preventScroll: true });
   }, [title]);
-  return <dialog ref={ref} aria-labelledby="dialog-title" onCancel={event => { event.preventDefault(); close(); }}>
+  return <dialog className={staffView ? "staff-view" : undefined} ref={ref} aria-labelledby="dialog-title" onCancel={event => { event.preventDefault(); close(); }}>
     <header className="dialog-head"><h2 id="dialog-title" tabIndex={-1}>{title}</h2>
       <button className="icon" onClick={close} aria-label={document.documentElement.lang in copy ? copy[document.documentElement.lang as Locale].close : copy.fr.close}><X size={20}/></button>
     </header>
@@ -40,6 +40,14 @@ function Counter({ value, set, t }: { value: number; set: (value: number) => voi
   </div>;
 }
 
+function ProductImage({ image, locale }: { image: Product['image']; locale: Locale }) {
+  const [failed, setFailed] = useState(false);
+  return image && !failed
+    ? <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 520px) 90vw, 30vw"
+        width={image.width} height={image.height} alt={image.alt[locale]} loading="lazy" onError={() => setFailed(true)}/>
+    : <div className="product-placeholder" aria-hidden="true"><ImageIcon size={22}/></div>;
+}
+
 function ProductDetail({ product, catalog, locale, add }: { product: Product; catalog: Catalog; locale: Locale; add: (line: Line) => void }) {
   const t = copy[locale];
   const [variant, setVariant] = useState(product.variants[0]?.id ?? '');
@@ -48,6 +56,7 @@ function ProductDetail({ product, catalog, locale, add }: { product: Product; ca
   const line = { productId: product.id, variantId: variant, extraIds: extras, quantity };
   const pricing = quote(catalog, line);
   return <div className="dialog-body">
+    {product.image && <ProductImage image={product.image} locale={locale}/>}
     {product.description && <p>{product.description[locale]}</p>}
     {product.status === 'verified' ? <>
       <fieldset><legend>{t.variant}</legend>{product.variants.map(item => <label className="option" key={item.id}>
@@ -161,8 +170,7 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
               {categories.map(item => <button key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>{item.name[locale]}</button>)}
             </div>
             {products.length ? <div className="grid">{products.map(item => <article className="product" key={item.id}>
-              {item.image ? <img src={item.image.src} srcSet={item.image.srcSet} sizes="(max-width: 520px) 90vw, 30vw" width={item.image.width} height={item.image.height} alt={item.image.alt[locale]} loading="lazy"/>
-                : <div className="product-placeholder" aria-hidden="true"><ImageIcon size={22}/></div>}
+              <ProductImage image={item.image} locale={locale}/>
               <h3>{item.name[locale]}</h3>
               {item.description && <p>{item.description[locale]}</p>}
               <p>{item.status === 'verified'
@@ -182,7 +190,7 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
         setCart(previous => upsert(previous, line)); select(null); setMessage(t.added);
       }}/>
     </Modal>}
-    {screen && <Modal title={screen === 'clear' ? t.clear : screen === 'cart' ? t.cart : t.order} close={() => setScreen(screen === 'clear' ? 'cart' : null)}>
+    {screen && <Modal staffView={screen === 'summary'} title={screen === 'clear' ? t.clear : screen === 'cart' ? t.cart : t.order} close={() => setScreen(screen === 'clear' ? 'cart' : null)}>
       <div className="dialog-body">
         {screen === 'summary' && <p className="notice">{t.showStaff}</p>}
         {screen === 'clear' ? <>
@@ -202,7 +210,7 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
             </div>}
           </li>)}</ul>
           <div className="total"><strong>{t.total}</strong><b>{money(total, locale)}</b></div>
-          {screen === 'summary' && note.trim() && <p className="summary-note">{note.trim()}</p>}
+          {screen === 'summary' && note.trim() && <p className="summary-note" dir="auto">{note.trim()}</p>}
           {screen === 'cart' && <>
             <label className="cart-note">{t.note}
               <textarea dir="auto" maxLength={noteLimit} value={note} onChange={event => setNote(event.target.value)}/>

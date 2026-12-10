@@ -10,7 +10,9 @@ Lighthouse 13.7.0, profil mobile simulé, build de démonstration servi localeme
 | SEO | 100/100 |
 | LCP | 1,4 s |
 | CLS | 0 |
-| Temps de blocage total | 70 ms |
+| Temps de blocage total | 40 ms |
 | INP terrain | Non mesuré |
 
 Le bundle principal fait environ 82 kB gzip. Le visuel d’accueil utilise l’AVIF avec repli WebP. Les références provisoires utilisent un emplacement neutre. Un contrôle Chromium a vérifié l’absence de débordement sur 320, 360, 390, 430, 768, 1024 et 1440 px en FR, AR et EN. Les captures en français sur ordinateur et en arabe sur mobile ont été relues.
+
+Revue V4 en Chromium. Accueil ordinateur, catégories et catalogue mobile, fiche produit, panier avec fixture et récapitulatif plein écran ont été capturés et relus. Les 21 combinaisons de largeur et langue demandées sont passées sans débordement.

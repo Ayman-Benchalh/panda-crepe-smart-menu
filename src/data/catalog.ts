@@ -1,8 +1,9 @@
 import type { Catalog, Choice, Localized } from '../catalog';
+import publishedDecisions from './commercial-decisions.json' with { type: 'json' };
 
 type Approval = { status: 'verified'; variants: [Choice, ...Choice[]]; extras?: Choice[] }
   | { status: 'unavailable' };
-type Entry = [id: string, fr: string, ar: string, en: string, approval?: Approval];
+type Entry = [id: string, fr: string, ar: string, en: string];
 type Group = { id: string; name: Localized; items: Entry[] };
 
 // Provisional transcription. Source prices and conflict evidence stay in the internal CSV.
@@ -223,11 +224,18 @@ const groups: Group[] = [
 
 export const provisionalCatalog: Catalog = {
   categories: groups.map(({ id, name }) => ({ id, name })),
-  products: groups.flatMap(group => group.items.map(([id, fr, ar, en, approval]) => ({
+  products: groups.flatMap(group => group.items.map(([id, fr, ar, en]) => ({
     id, categoryId: group.id, name: { fr, ar, en },
-    ...(approval?.status === 'verified' ? approval : { status: approval?.status ?? 'pending', variants: [] }),
+    status: 'pending', variants: [],
   }))),
 };
 
-// Public demonstration: pending entries have no prices or orderable options.
-export const catalog = provisionalCatalog;
+// This derivative contains only explicitly published commercial fields.
+const decisions: Partial<Record<string, Approval>> = publishedDecisions;
+export const catalog: Catalog = {
+  categories: provisionalCatalog.categories,
+  products: provisionalCatalog.products.map(product => {
+    const decision = decisions[product.id];
+    return decision ? { ...product, ...decision } : product;
+  }),
+};

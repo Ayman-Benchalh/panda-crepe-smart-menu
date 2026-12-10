@@ -7,5 +7,5 @@ export default ts.config(
   js.configs.recommended,
   ts.configs.recommended,
   { files: ['src/**/*.{ts,tsx}', 'public/sw.js'], languageOptions: { globals: { ...globals.browser, ...globals.serviceworker } } },
-  { files: ['scripts/**/*.mjs', 'tests/**/*.ts', '*.ts'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/**/*.mjs', 'tests/**/*.{ts,mjs}', '*.ts'], languageOptions: { globals: globals.node } },
 );

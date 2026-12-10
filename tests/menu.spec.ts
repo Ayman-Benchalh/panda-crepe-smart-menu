@@ -136,3 +136,34 @@ test('keeps separate configurations and confirms cart clearing with a persistent
   await expect(dialog).toContainText('Votre panier est vide');
   expect(await page.evaluate(() => localStorage.getItem('panda-cart-note-v1'))).toBe('');
 });
+
+test('rejects a forged pending cart line and works with blocked storage', async ({ browser }) => {
+  const tampered = await browser.newPage();
+  await tampered.addInitScript(() => {
+    localStorage.setItem('panda-cart-v1', JSON.stringify([{
+      productId: 'dubai-chocolate-cups-pistache-chocolate-rice-crispy-a',
+      variantId: 'standard', extraIds: [], quantity: 2, cents: 1,
+    }]));
+  });
+  await tampered.goto(production);
+  await tampered.getByRole('button', { name: /Panier.*0/ }).click();
+  await expect(tampered.getByRole('dialog')).toContainText('Votre panier est vide');
+  await tampered.close();
+
+  const blocked = await browser.newPage();
+  await blocked.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
+  });
+  await blocked.goto(fixture);
+  const opener = blocked.getByRole('article').first().getByRole('button');
+  await opener.focus();
+  await blocked.keyboard.press('Enter');
+  await expect(blocked.getByRole('dialog')).toBeVisible();
+  await blocked.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await blocked.getByRole('button', { name: /Ajouter au panier/ }).click();
+  await blocked.getByRole('button', { name: /Panier.*1/ }).click();
+  await expect(blocked.getByRole('dialog').locator('.cart-lines li')).toHaveCount(1);
+  await blocked.close();
+});
