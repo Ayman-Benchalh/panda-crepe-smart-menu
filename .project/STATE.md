@@ -17,3 +17,5 @@ Intégration provisoire. 122/122 lignes de la transcription reçue dans 15 group
 Livraison V3. Les 122 références sont consultables dans la démonstration et restent toutes en attente. Tarifs et source conservés dans le workspace privé. Lint, types, 10 tests Vitest, 6 scénarios Chromium, build, Docker et revue visuelle passent. Lighthouse mobile local 100/100. Voir docs/FINAL_RELEASE_REPORT.md.
 
 V4. Workflow privé d’approbation, QR décodé, récapitulatif plein écran, repli visuel et priorité aux contrôles locaux. Registre actuel 122 lignes en attente. Consulter docs/COMMERCIAL_APPROVAL_GUIDE.md.
+
+Vérification Cloud. Les filtres affichent le nombre de résultats par catégorie dans la langue active. Lint, TypeScript, build, Vitest (17 réussis, 2 ignorés faute de sources privées) et Chromium (7 réussis) passent. Les 122 références restent en attente.

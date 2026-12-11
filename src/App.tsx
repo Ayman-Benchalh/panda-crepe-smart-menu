@@ -129,7 +129,11 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
   }) : [];
   const total = items.reduce((sum, item) => sum + item.total, 0);
   const count = items.reduce((sum, item) => sum + item.line.quantity, 0);
-  const products = valid ? catalog.products.filter(item => (!category || item.categoryId === category) && matchProduct(item, locale, query)) : [];
+  const matches = valid ? catalog.products.filter(item => matchProduct(item, locale, query)) : [];
+  const products = category ? matches.filter(item => item.categoryId === category) : matches;
+  const matchCounts = new Map<string, number>();
+  for (const item of matches) matchCounts.set(item.categoryId, (matchCounts.get(item.categoryId) ?? 0) + 1);
+  const formatCount = new Intl.NumberFormat(locale);
   const categories = catalog.categories.filter(item => catalog.products.some(product => product.categoryId === item.id));
 
   return <>
@@ -166,8 +170,10 @@ export function App({ catalog, refresh }: { catalog: Catalog; refresh?: () => vo
             <h3>{t.noMenu}</h3><p>{t.noMenuInfo}</p>
           </div> : <>
             <div className="categories" role="group" aria-label={t.menu}>
-              <button aria-pressed={!category} onClick={() => setCategory('')}>{t.all}</button>
-              {categories.map(item => <button key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>{item.name[locale]}</button>)}
+              <button aria-pressed={!category} onClick={() => setCategory('')}>{t.all} ({formatCount.format(matches.length)})</button>
+              {categories.map(item => <button key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>
+                {item.name[locale]} ({formatCount.format(matchCounts.get(item.id) ?? 0)})
+              </button>)}
             </div>
             {products.length ? <div className="grid">{products.map(item => <article className="product" key={item.id}>
               <ProductImage image={item.image} locale={locale}/>

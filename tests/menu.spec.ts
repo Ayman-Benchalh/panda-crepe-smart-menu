@@ -32,7 +32,7 @@ test('customizes a product, updates and persists the cart, and shows the in-stor
 test('filters pending products and blocks ordering with an unverified price', async ({ page }) => {
   await page.goto(fixture);
   await page.getByRole('navigation').getByRole('link', { name: 'La carte' }).click();
-  await page.getByRole('button', { name: 'Catégorie B' }).click();
+  await page.getByRole('button', { name: 'Catégorie B (1)' }).click();
   await expect(page.getByRole('article')).toHaveCount(1);
   await page.getByRole('button', { name: 'Voir le produit' }).click();
   await expect(page.getByRole('dialog')).toContainText('Prix en attente de validation');
@@ -84,9 +84,13 @@ test('renders the complete provisional catalogue and keeps both conflict rows un
   await page.goto('http://localhost:3010/tests/catalog-preview.html');
   await page.getByRole('link', { name: 'Voir la carte' }).click();
   await expect(page.getByRole('article')).toHaveCount(122);
-  await page.getByRole('button', { name: 'Dubai Chocolate Cups' }).click();
+  const dubai = page.getByRole('button', { name: /^Dubai Chocolate Cups/ });
+  await expect(dubai).toHaveAccessibleName('Dubai Chocolate Cups (4)');
+  await dubai.click();
   await expect(page.getByRole('article')).toHaveCount(4);
   await page.getByRole('searchbox').fill('pistache');
+  await expect(dubai).toHaveAccessibleName('Dubai Chocolate Cups (2)');
+  await expect(dubai).toHaveAttribute('aria-pressed', 'true');
   const conflicts = page.getByRole('article');
   await expect(conflicts).toHaveCount(2);
   for (const card of await conflicts.all()) {
