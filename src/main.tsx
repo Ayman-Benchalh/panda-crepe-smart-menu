@@ -16,16 +16,16 @@ let registered = false;
 function registerUpdate(show: (refresh: () => void) => void) {
   if (registered) return;
   registered = true;
-  let refreshing = false;
+  let controlled = !!navigator.serviceWorker.controller;
   void navigator.serviceWorker.register('/sw.js').then(registration => {
     const showWaiting = () => {
       if (!registration.waiting || !navigator.serviceWorker.controller) return;
       show(() => () => {
-        refreshing = true;
         registration.waiting?.postMessage({ type: 'activate-update' });
       });
     };
     showWaiting();
+    registration.installing?.addEventListener('statechange', showWaiting);
     const check = () => {
       if (document.visibilityState === 'visible' && navigator.onLine) {
         void registration.update().catch(() => {});
@@ -37,7 +37,8 @@ function registerUpdate(show: (refresh: () => void) => void) {
       registration.installing?.addEventListener('statechange', showWaiting);
     });
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing) location.reload();
+      if (controlled) location.reload();
+      controlled = true;
     });
   }).catch(() => {});
 }

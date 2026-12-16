@@ -1,6 +1,6 @@
 # Validation du catalogue
 
-La transcription provisoire fournie contient 122 lignes dans 15 catégories. Le brief annonçait 116 lignes. Les références intégrées restent toutes en attente de validation et la démonstration publique les affiche avec un état en attente et sans tarif.
+La transcription provisoire fournie contient 122 lignes dans 15 catégories. Les 116 lignes tarifaires groupées donnent 122 références après séparation des six sodas (+5) et des deux Schweppes (+1). Les références intégrées restent toutes en attente de validation et la démonstration publique les affiche avec un état en attente et sans tarif.
 
 Les deux mentions **Pistache Chocolate Rice Crispy** à **55 et 69 MAD** conservent chacune un identifiant. Les suffixes A et B viennent de la transcription et servent au rapprochement. Ils ne décrivent aucune variante commerciale.
 

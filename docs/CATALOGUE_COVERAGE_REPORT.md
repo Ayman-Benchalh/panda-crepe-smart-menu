@@ -4,7 +4,7 @@
 | --- | --- |
 | Inventaire annoncé dans le brief | 116 références tarifaires, 15 catégories |
 | Transcription reçue et intégrée | 122/122 lignes, 15/15 catégories |
-| Écart avec le brief | 6 lignes supplémentaires dans la transcription. Leur origine reste à rapprocher des documents originaux. |
+| Écart avec le brief | 116 lignes groupées + 5 pour Coca-Cola, Hawaï, Pom’s, Sprite, Fanta citron et Fanta orange + 1 pour Schweppes citron et tonic = 122 références. |
 | Références vérifiées, publiables et commandables | 0 pour chacun de ces statuts |
 | Mentions en attente | 122, dont 2 lignes en conflit de prix et 120 en attente de rapprochement ordinaire |
 | Indisponibilités confirmées | 0. La disponibilité des 122 lignes reste inconnue. |

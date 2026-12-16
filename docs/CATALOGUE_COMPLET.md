@@ -1,6 +1,6 @@
 # Catalogue Panda Crêpe — inventaire interne
 
-La transcription provisoire conservée dans le dossier de travail contient **122 lignes tarifaires dans 15 catégories**. Toutes sont conservées. Le brief initial en annonçait 116. Les photographies et le document Word original sont nécessaires pour expliquer cet écart de six lignes.
+La transcription provisoire conservée dans le dossier de travail contient **122 lignes tarifaires dans 15 catégories**. Toutes sont conservées. Les 116 lignes groupées donnent 122 références après séparation des six sodas et des deux Schweppes.
 
 Les prix provisoires sont conservés dans le registre interne. Aucune disponibilité commerciale n’est confirmée. Registre CSV interne `docs/CATALOGUE_VALIDATION.csv`.
 

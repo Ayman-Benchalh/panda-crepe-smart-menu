@@ -17,6 +17,6 @@ export default defineConfig({
   ],
   webServer: [
     { command: 'npm run dev -- --port 3010 --bypass-lock', url: 'http://localhost:3010/tests/fixture.html' },
-    { command: 'npm run preview -- --port 3011 --strictPort --bypass-lock', url: 'http://localhost:3011' },
+    ...(process.env.PANDA_DOCKER ? [] : [{ command: 'npm run preview -- --port 3011 --strictPort --bypass-lock', url: 'http://localhost:3011' }]),
   ],
 });

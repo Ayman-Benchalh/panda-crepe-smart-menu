@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const fixture = 'http://localhost:3010/tests/fixture.html';
-const production = 'http://localhost:3011';
+const production = process.env.PANDA_DOCKER ? 'http://localhost:3000' : 'http://localhost:3011';
 
 test('customizes a product, updates and persists the cart, and shows the in-store summary', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
@@ -170,4 +170,69 @@ test('rejects a forged pending cart line and works with blocked storage', async 
   await blocked.getByRole('button', { name: /Panier.*1/ }).click();
   await expect(blocked.getByRole('dialog').locator('.cart-lines li')).toHaveCount(1);
   await blocked.close();
+});
+
+test('checks all category counts, reset, multilingual search and responsive production layouts', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto(production);
+  const articles = page.getByRole('article');
+  await expect(articles).toHaveCount(122);
+  for (const locale of ['fr', 'en', 'ar']) {
+    await page.getByRole('combobox').selectOption(locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    for (const width of [320, 360, 390, 430, 768, 1366]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(await page.locator('.top, .product, .menu-head').evaluateAll(nodes =>
+        nodes.every(node => node.scrollWidth <= node.clientWidth + 1))).toBe(true);
+    }
+  }
+  await page.setViewportSize({ width: 320, height: 700 });
+  const search = page.getByRole('searchbox');
+  await search.fill('فِسْـتَق');
+  await expect(articles.first()).toContainText('فستق');
+  await search.fill('zzzzz');
+  await page.locator('.empty button').click();
+  await expect(articles).toHaveCount(122);
+  await page.getByRole('combobox').selectOption('en');
+  await search.fill('Pistachio dubai');
+  await expect(articles).toHaveCount(2);
+  await search.clear();
+  await page.getByRole('combobox').selectOption('fr');
+  const filters = page.locator('.categories button');
+  await expect(filters).toHaveCount(16);
+  let total = 0;
+  for (let index = 1; index <= 15; index++) {
+    await page.locator('.picker').click();
+    const option = page.locator('.filter-list button').nth(index);
+    const count = Number((await option.locator('span').innerText()).slice(1, -1));
+    expect(count).toBeGreaterThan(0);
+    await option.click();
+    await expect(filters.nth(index)).toHaveAttribute('aria-pressed', 'true');
+    await expect(articles).toHaveCount(count);
+    total += count;
+  }
+  expect(total).toBe(122);
+});
+
+test('protects a local cart during offline use and resumes with an Arabic summary', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto(fixture);
+  await page.getByRole('combobox').selectOption('ar');
+  await page.locator('.product button').first().click();
+  await page.locator('dialog .primary').click();
+  await page.locator('.bag').click();
+  const dialog = page.getByRole('dialog');
+  await dialog.locator('textarea').fill('بدون سكر');
+  await context.setOffline(true);
+  await expect(dialog.locator('.primary')).toBeDisabled();
+  await context.setOffline(false);
+  await dialog.locator('.primary').click();
+  await expect(dialog).toContainText('لم يُرسل الطلب');
+  await expect(dialog).toContainText('بدون سكر');
+  await expect(dialog.locator('.total')).toContainText('MAD');
+  expect(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  await dialog.locator('.secondary').click();
+  await dialog.locator('.text-button').click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('panda-cart-note-v1'))).toBe('');
 });

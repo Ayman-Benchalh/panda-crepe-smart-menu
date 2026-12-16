@@ -19,3 +19,5 @@ Livraison V3. Les 122 références sont consultables dans la démonstration et r
 V4. Workflow privé d’approbation, QR décodé, récapitulatif plein écran, repli visuel et priorité aux contrôles locaux. Registre actuel 122 lignes en attente. Consulter docs/COMMERCIAL_APPROVAL_GUIDE.md.
 
 Vérification Cloud. Les filtres affichent le nombre de résultats par catégorie dans la langue active. Lint, TypeScript, build, Vitest (17 réussis, 2 ignorés faute de sources privées) et Chromium (7 réussis) passent. Les 122 références restent en attente.
+
+V6 · 16 décembre 2026. Démonstration locale sur http://localhost:3000, Compose menu sain, aucune publication. Navigation et recherche FR/AR/EN, panier, récapitulatif, cache et Nginx revus. Lint, types, build OK. Vitest 19 réussis, 2 ignorés (source et CSV absents). Playwright 27/27 sur les trois moteurs. Lighthouse mobile 99 en performance, 100 en accessibilité. Les 122 références restent en attente. Voir docs/FINAL_RELEASE_REPORT.md pour les commandes, les limites et la prochaine étape après accord.

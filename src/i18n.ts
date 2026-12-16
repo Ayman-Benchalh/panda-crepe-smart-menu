@@ -1,9 +1,10 @@
 import type { Locale } from './catalog';
 
 const fr = {
+  reset:'Réinitialiser les filtres', categories:'Catégories', back:'Retour au panier',
   menu:'La carte', cart:'Panier', language:'Langue', hero:'Une pause qui fait fondre.', heroAccent:'Panda Crêpe',
-  intro:'Explorez la carte, et découvrez nos spécialités.', seeMenu:'Voir la carte',
-  section:'La carte Panda Crêpe', all:'Tout', search:'Rechercher dans la carte', placeholder:'Rechercher un produit…',
+  intro:'Crêpes sucrées, brunch et boissons. Trouvez votre prochaine pause gourmande.', seeMenu:'Voir la carte',
+  section:'La carte Panda Crêpe', all:'Tout', search:'Rechercher dans la carte', placeholder:'Rechercher…',
   noMenu:'La carte est en préparation', noMenuInfo:'Les produits et leurs prix apparaîtront après validation.',
   noResults:'Aucun produit trouvé', offline:'Hors ligne. Confirmez les prix et la disponibilité auprès du personnel.',
   image:'Illustration d’une crêpe au chocolat et aux fraises', illustration:'Illustration culinaire',
@@ -20,9 +21,10 @@ const fr = {
 };
 type Copy = Record<keyof typeof fr, string>;
 const en: Copy = {
+  reset:'Reset filters', categories:'Categories', back:'Back to cart',
   menu:'Menu', cart:'Cart', language:'Language', hero:'Take a sweet break.', heroAccent:'Panda Crêpe',
-  intro:'Explore the menu and discover our specialties.', seeMenu:'View menu',
-  section:'The Panda Crêpe menu', all:'All', search:'Search the menu', placeholder:'Search for a product…',
+  intro:'Browse sweet crêpes, brunch and drinks for your next break.', seeMenu:'View menu',
+  section:'The Panda Crêpe menu', all:'All', search:'Search the menu', placeholder:'Search…',
   noMenu:'The menu is being prepared', noMenuInfo:'Products and prices will appear after verification.',
   noResults:'No products found', offline:'You’re offline. Confirm prices and availability with staff.',
   image:'Illustration of a chocolate and strawberry crepe', illustration:'Food illustration',
@@ -38,9 +40,10 @@ const en: Copy = {
   catalogError:'The menu is temporarily unavailable.', browse:'Continue to the menu',
 };
 const ar: Copy = {
+  reset:'إعادة ضبط الفلاتر', categories:'الفئات', back:'العودة إلى السلة',
   menu:'القائمة', cart:'السلة', language:'اللغة', hero:'استمتع باستراحة حلوة.', heroAccent:'باندا كريب',
-  intro:'تصفح القائمة واكتشف أصنافنا.', seeMenu:'عرض القائمة',
-  section:'قائمة باندا كريب', all:'الكل', search:'البحث في القائمة', placeholder:'ابحث عن منتج…',
+  intro:'اكتشف تشكيلة الكريب الحلو والبرانش والمشروبات.', seeMenu:'عرض القائمة',
+  section:'قائمة باندا كريب', all:'الكل', search:'البحث في القائمة', placeholder:'بحث…',
   noMenu:'القائمة قيد الإعداد', noMenuInfo:'ستظهر المنتجات والأسعار بعد التحقق منها.',
   noResults:'لم يتم العثور على منتجات', offline:'أنت غير متصل بالإنترنت. يرجى تأكيد الأسعار والتوفر مع الموظفين.',
   image:'صورة توضيحية لكريب بالشوكولاتة والفراولة', illustration:'صورة توضيحية للطعام',

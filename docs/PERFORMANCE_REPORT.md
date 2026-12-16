@@ -1,5 +1,24 @@
 # Mesures de performance
 
+## Docker local V6 · 16 décembre 2026
+
+Lighthouse 13.8.0, profil mobile simulé, Chromium Playwright, page française avec 122 références sur http://localhost:3000/. Une mesure par version.
+
+| Mesure | Avant optimisation des fiches | Fiches optimisées |
+| --- | ---: | ---: |
+| Performance | 84 | 97 |
+| Accessibilité | 100 | 100 |
+| FCP | 0,75 s | 0,76 s |
+| LCP | 1,43 s | 1,43 s |
+| CLS | 0 | 0 |
+| Temps de blocage total | 664 ms | 185 ms |
+
+Après correction CSS du chevron RTL, le dernier contrôle donne 99 en performance, 100 en accessibilité, FCP 0,75 s, LCP 1,43 s, CLS 0 et blocage total 117 ms.
+
+Le premier passage signalait un processeur lent. La charge de la machine peut expliquer une partie de l’écart. Le build final diffère le rendu hors écran, réutilise les fiches inchangées et évite la normalisation sans requête. JS principal 262,22 kB (83,63 kB gzip), module d’inclinaison 0,50 kB à la demande. Illustration AVIF 18 216 ou 63 632 octets, WebP 38 216 ou 125 384 octets. Ces mesures locales ne prédisent pas les temps sur le réseau du restaurant.
+
+## Historique
+
 Lighthouse 13.7.0, profil mobile simulé, build de démonstration servi localement avec les 122 références.
 
 | Mesure | Résultat |

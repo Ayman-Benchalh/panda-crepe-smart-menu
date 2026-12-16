@@ -25,9 +25,13 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
-    event.respondWith(caches.open(cacheName).then(cache =>
-      cache.match('/index.html').then(response => response ?? fetch(request)),
-    ));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: 'no-store' });
+        if (response.status < 500) return response;
+      } catch { /* Use the complete offline build. */ }
+      return (await caches.open(cacheName)).match('/index.html').then(page => page ?? Response.error());
+    })());
   } else if (assetPaths.has(url.pathname)) {
     event.respondWith(caches.open(cacheName).then(cache =>
       cache.match(url.pathname).then(response => response ?? fetch(request)),
